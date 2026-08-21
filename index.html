@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbloqueando o Emagrecimento</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper CSS para o carrossel responsivo -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <!-- FontAwesome para ícones -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonte Montserrat (converte muito bem em LPs de vendas) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // Verde esmeralda forte
+                        primaryDark: '#059669',
+                        dark: '#111827',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        
+        /* Ajustes Swiper */
+        .swiper-button-next, .swiper-button-prev { color: #10b981 !important; transform: scale(0.7); }
+        .swiper-pagination-bullet-active { background-color: #10b981 !important; }
+        
+        /* Ajustes FAQ */
+        .faq-answer { display: none; }
+        .faq-answer.open { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 selection:bg-primary selection:text-white">
+
+    <!-- ================= 1. HERO ================= -->
+    <section class="relative bg-white pt-10 pb-20 px-4 overflow-hidden border-b border-gray-100">
+        <!-- Elemento de design no fundo -->
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-green-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-8 relative z-10">
+            
+            <!-- Textos e CTA -->
+            <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-[1.1] mb-6">
+                    Não é o carboidrato que está te engordando.
+                </h1>
+                
+                <h2 class="text-lg sm:text-xl text-gray-600 font-medium leading-relaxed mb-10">
+                    É a velocidade com que ele vira açúcar no seu sangue. <span class="font-bold text-gray-900">42 tônicos, 21 dias e 3 listas de compras</span> que trocam duas refeições por dia por um copo de 350 calorias — sem contar caloria, sem inventar receita.
+                </h2>
+                
+                <a href="https://ggcheckout.app/checkout/v4/VdDr45Cj2FjAxKq9AhCf" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white text-xl md:text-2xl font-extrabold py-5 px-10 rounded-xl shadow-[0_10px_20px_rgba(16,185,129,0.3)] hover:shadow-[0_15px_25px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 flex items-center justify-center">
+                    Quero começar meus 21 dias
+                </a>
+                
+                <!-- Selos -->
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm font-semibold text-gray-500 w-full">
+                    <div class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-unlock-alt text-primary text-lg mr-2"></i> Acesso imediato
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-shield-alt text-primary text-lg mr-2"></i> Garantia de 7 dias
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-blender text-primary text-lg mr-2"></i> Funciona no seu liquidificador
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imagem Gerada -->
+            <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-500">
+                    <img src="hero.jpg" alt="Tônico Verde e Guia" class="w-full h-auto object-cover">
+                    <!-- Overlay sutil -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="font-black text-xl mb-1">O Protocolo</h3>
+                            <p class="text-sm font-medium opacity-90">Tudo pronto no seu liquidificador</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= 2. O QUE VOCÊ VAI RECEBER ================= -->
+    <section class="py-20 px-4 bg-dark text-white overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-black text-center mb-16 px-4">Tudo já vem decidido. Você só bate e bebe.</h2>
+            
+            <!-- Swiper Carousel -->
+            <div class="swiper featuresSwiper !pb-14">
+                <div class="swiper-wrapper">
+                    <!-- Card 1 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">1</div>
+                            <h3 class="text-xl font-bold mb-3">42 receitas de tônicos</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Uma para cada refeição dos 21 dias. Cereja de Chocolate, Manteiga de Amendoim, Manga e Gengibre. Todas entre 300 e 400 kcal.</p>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">2</div>
+                            <h3 class="text-xl font-bold mb-3">3 listas de compras</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Você vai ao mercado com a lista da semana na mão. É o item que mais salva gente na semana 2.</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">3</div>
+                            <h3 class="text-xl font-bold mb-3">Cronograma dos 21 dias</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Cada dia já escrito: tônico, lanche, almoço, lanche, tônico. Incluindo os dias de compras.</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">4</div>
+                            <h3 class="text-xl font-bold mb-3">Sua conta calórica</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">A fórmula de Harris-Benedict aplicada ao seu peso, idade e rotina. Seu número, não o de uma influenciadora.</p>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">5</div>
+                            <h3 class="text-xl font-bold mb-3">Refeições sólidas de 450 kcal</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Salada balsâmica de frango, tigela de arroz integral com feijão preto, tacos de pimentão. Prontas.</p>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">6</div>
+                            <h3 class="text-xl font-bold mb-3">Lanches já medidos</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Até 150 kcal cada. Porque "um punhado de castanhas" costuma ser 200 calorias que ninguém contou.</p>
+                        </div>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">7</div>
+                            <h3 class="text-xl font-bold mb-3">Guia de troca de ingredientes</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Não achou pêssego? Usa mamão. Alérgica a amendoim? A tabela resolve. Falta de ingrediente deixa de ser desculpa.</p>
+                        </div>
+                    </div>
+                    <!-- Card 8 -->
+                    <div class="swiper-slide h-auto">
+                        <div class="bg-gray-800 p-8 rounded-3xl h-full border border-gray-700 flex flex-col">
+                            <div class="text-5xl text-primary font-black mb-4 opacity-50">8</div>
+                            <h3 class="text-xl font-bold mb-3">O plano do dia 22</h3>
+                            <p class="text-gray-400 text-sm font-medium leading-relaxed">Duas rotas: continuar perdendo ou estabilizar. Para não voltar ao ponto de partida.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Pagination & Navigation -->
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next hidden md:flex"></div>
+                <div class="swiper-button-prev hidden md:flex"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. PROVA SOCIAL ================= -->
+    <section class="py-20 px-4 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-black text-center mb-16 text-gray-900">Quem já fez os 21 dias</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4 flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 font-medium italic mb-8 leading-relaxed">"Perdi peso e, mais importante, parei de acordar às 3 da manhã com fome. As listas de compras salvaram minha semana 2."</p>
+                    
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full flex-shrink-0 bg-cover bg-center" style="background-image: url('https://ui-avatars.com/api/?name=Mariana+S&background=random&color=fff');"></div>
+                        <div class="ml-4">
+                            <p class="font-bold text-gray-900">Mariana S.</p>
+                            <p class="text-xs text-gray-500 font-medium">Curitiba, PR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4 flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 font-medium italic mb-8 leading-relaxed">"O almoço comida de verdade faz toda a diferença. Eu não me sinto de dieta, me sinto apenas muito organizada e disposta."</p>
+                    
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full flex-shrink-0 bg-cover bg-center" style="background-image: url('https://ui-avatars.com/api/?name=Camila+R&background=random&color=fff');"></div>
+                        <div class="ml-4">
+                            <p class="font-bold text-gray-900">Camila R.</p>
+                            <p class="text-xs text-gray-500 font-medium">São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4 flex gap-1"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 font-medium italic mb-8 leading-relaxed">"Separar tudo nos saquinhos congelados facilitou minha rotina. O de Cereja de Chocolate nem parece bebida fit, é delicioso."</p>
+                    
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-200 rounded-full flex-shrink-0 bg-cover bg-center" style="background-image: url('https://ui-avatars.com/api/?name=Juliana+M&background=random&color=fff');"></div>
+                        <div class="ml-4">
+                            <p class="font-bold text-gray-900">Juliana M.</p>
+                            <p class="text-xs text-gray-500 font-medium">Belo Horizonte, MG</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. OFERTAS ================= -->
+    <section id="ofertas" class="py-24 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-16 text-gray-900">Escolha como começar</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center md:items-stretch justify-center max-w-4xl mx-auto">
+                
+                <!-- Plano 1 - Essencial -->
+                <div class="bg-white rounded-[2rem] p-8 w-full md:w-1/2 shadow-lg border border-gray-200 flex flex-col">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Essencial</h3>
+                    <p class="text-gray-500 text-sm font-medium mb-8">O básico que funciona.</p>
+                    <div class="mb-8">
+                        <p class="text-gray-400 line-through text-lg mb-1">De R$ 47,90</p>
+                        <div class="text-5xl font-black text-gray-900">R$ 9<span class="text-xl text-gray-500 font-bold">,90</span></div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-10 flex-grow text-gray-700 text-sm font-semibold">
+                        <li class="flex items-start"><i class="fas fa-check text-primary mt-1 mr-3 text-lg"></i> O guia completo de 75 páginas</li>
+                        <li class="flex items-start"><i class="fas fa-check text-primary mt-1 mr-3 text-lg"></i> As 42 receitas</li>
+                        <li class="flex items-start"><i class="fas fa-check text-primary mt-1 mr-3 text-lg"></i> O cronograma</li>
+                        <li class="flex items-start"><i class="fas fa-check text-primary mt-1 mr-3 text-lg"></i> As 3 listas de compras</li>
+                    </ul>
+                    
+                    <a href="https://ggcheckout.app/checkout/v4/VdDr45Cj2FjAxKq9AhCf" class="w-full block text-center border-2 border-primary text-primary hover:bg-primary hover:text-white text-lg font-bold py-5 rounded-xl transition-colors">
+                        Quero o Essencial
+                    </a>
+                </div>
+
+                <!-- Plano 2 - Completo (Destaque) -->
+                <div class="bg-dark rounded-[2rem] p-0 w-full md:w-1/2 shadow-2xl border-4 border-primary flex flex-col relative transform md:-translate-y-4 overflow-hidden">
+                    <!-- Imagem gerada no topo do card VIP -->
+                    <img src="offer.jpg" alt="Kit Completo" class="w-full h-40 object-cover opacity-80 border-b border-gray-700">
+                    
+                    <!-- Badge -->
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-black uppercase tracking-widest py-2 px-6 rounded-full shadow-lg z-10">
+                        MAIS VENDIDO
+                    </div>
+                    
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-2">Completo</h3>
+                        <p class="text-gray-400 text-sm font-medium mb-8">O método completo + bônus exclusivos.</p>
+                        <div class="mb-8">
+                            <p class="text-gray-500 line-through text-lg mb-1">De R$ 97,90</p>
+                            <div class="text-5xl font-black text-white">R$ 19<span class="text-xl text-gray-400 font-bold">,90</span></div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-10 flex-grow text-gray-300 text-sm font-semibold">
+                            <li class="flex items-start"><i class="fas fa-check text-primary mt-1 mr-3 text-lg"></i> <strong class="text-white">Tudo do Essencial</strong></li>
+                            <li class="flex items-start"><i class="fas fa-plus text-primary mt-1 mr-3 text-lg"></i> Guia de Sobremesas Fit</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-primary mt-1 mr-3 text-lg"></i> Tabela de Substituições Pro</li>
+                            <li class="flex items-start"><i class="fas fa-plus text-primary mt-1 mr-3 text-lg"></i> Manual do Dia 22 em diante</li>
+                        </ul>
+                        
+                        <a href="https://ggcheckout.app/checkout/v4/VdDr45Cj2FjAxKq9AhCf" class="w-full block text-center bg-primary text-white hover:bg-primaryDark text-lg font-bold py-5 rounded-xl shadow-lg transition-transform transform hover:-translate-y-1">
+                            Quero o Completo
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Garantia e Pagamento -->
+            <div class="mt-16 text-center max-w-2xl mx-auto bg-gray-50 rounded-2xl p-6 border border-gray-100">
+                <p class="text-gray-600 text-sm font-medium leading-relaxed">
+                    <i class="fas fa-shield-alt text-primary mr-2"></i> <strong>Garantia Incondicional:</strong> Se em 7 dias você achar que isso não é diferente do que já te venderam, escreve para suporte@desbloqueando.com.br e devolvemos cada centavo. Sem formulário, sem pergunta.
+                </p>
+                <div class="mt-6 flex justify-center items-center gap-6 text-3xl text-gray-400">
+                    <i class="fab fa-pix hover:text-green-500 transition-colors"></i>
+                    <i class="fab fa-cc-mastercard hover:text-orange-500 transition-colors"></i>
+                    <i class="fab fa-cc-visa hover:text-blue-500 transition-colors"></i>
+                    <i class="fas fa-barcode hover:text-gray-700 transition-colors"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. PERGUNTAS FREQUENTES ================= -->
+    <section class="py-24 px-4 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-12 text-gray-900">Perguntas Frequentes</h2>
+            
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-2 md:p-6">
+                <!-- FAQ 1 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Fruta não tem açúcar demais?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Fruta vem com fibra, e é a fibra que desacelera a entrada da glicose no sangue. Você precisaria comer cerca de 5 maçãs para igualar o açúcar de uma lata de refrigerante — e ainda assim ele não chegaria no sangue na mesma velocidade.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Não tenho tempo para fazer tônico todo dia.</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Bater é rápido. O que consome tempo é procurar ingrediente. O guia de preparação mostra como separar tudo por dia, uma vez por semana. Depois é só jogar no copo e apertar o botão.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Fruta e verdura são caras.</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Compre da estação, a granel e congelado. Congelado costuma ser mais barato e nutricionalmente equivalente, porque é colhido maduro. O guia de compras tem a estratégia completa.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Preciso de um liquidificador caro?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Não. Qualquer um de 500W ou mais dá conta.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Posso jantar normal com a minha família?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Pode. Tome os tônicos no café da manhã e no almoço e mantenha o jantar em torno de 450 kcal. O guia traz refeições prontas nessa faixa.
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Sou vegetariana ou vegana.</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Todos os tônicos já são veganos. Para as refeições sólidas há versões com feijão, grão-de-bico, lentilha, quinoa e tofu.
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="border-b border-gray-100 faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">E se eu não conseguir tomar dois tônicos por dia logo de cara?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Existem os Dias Flex: você troca só uma refeição até se acostumar. O guia explica a transição sem bagunçar as listas de compras.
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="faq-item">
+                    <button class="w-full text-left py-5 px-4 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 pr-4 text-base md:text-lg">Terminei os 21 dias. E depois?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-4 pb-6 text-gray-600 text-sm font-medium leading-relaxed">
+                        Tem um capítulo só sobre isso, com as duas rotas possíveis (continuar perdendo ou estabilizar).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. RODAPÉ ================= -->
+    <footer class="bg-dark py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-gray-500 text-xs font-medium leading-loose">
+                Este material tem fins informativos e não substitui acompanhamento médico ou nutricional. Consulte um profissional de saúde antes de iniciar qualquer programa alimentar. As receitas contêm castanhas e sementes — verifique alergias. Resultados variam conforme fatores individuais.
+            </p>
+            <p class="text-gray-600 text-xs font-bold mt-8">
+                &copy; 2024 Desbloqueando o Emagrecimento. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts: Swiper e FAQ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        // Inicialização do Carrossel Swiper
+        var swiper = new Swiper(".featuresSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                // Quando a tela for >= 768px (tablets/desktops)
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                // Quando a tela for >= 1024px (desktops grandes)
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                }
+            }
+        });
+
+        // Script para o Accordion de Perguntas Frequentes
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            const isOpen = answer.classList.contains('open');
+            
+            // Fecha todos
+            document.querySelectorAll('.faq-answer').forEach(el => el.classList.remove('open'));
+            document.querySelectorAll('.faq-item i').forEach(el => el.style.transform = 'rotate(0deg)');
+            
+            // Abre o clicado (se não estava aberto)
+            if(!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
